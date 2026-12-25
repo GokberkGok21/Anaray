@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anaray</title>
+<meta name="description" content="Türkiye'yi trenle bağla: arkadaşlarınla çevrimiçi ya da aynı ekranda 2–5 kişilik demiryolu oyunu.">
+<meta property="og:title" content="Anaray"><meta property="og:description" content="Türkiye'yi trenle bağla. 2–5 kişilik demiryolu oyunu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8262d'/%3E%3Cpath fill='%23fff' d='M5 9h9v3h-1v2h8V9h4v5c3 0 4 2 4 4v3H5z'/%3E%3Cg fill='%23ffcb12'%3E%3Ccircle cx='10' cy='23' r='3.5'/%3E%3Ccircle cx='18' cy='23' r='3.5'/%3E%3Ccircle cx='25' cy='24' r='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="oyun">
+  <header class="ust"><h1>Anaray</h1><div id="durum" role="status"></div>
+    <div class="araclar"><button id="b-sonuc" data-act="sonuc" hidden>Sonuçlar</button><button id="b-hizli" data-act="hizli" aria-pressed="false">Hızlı botlar</button><button id="b-isaret" data-act="isaret" aria-pressed="false">Renk işaretleri</button><button id="b-ses" data-act="ses" aria-expanded="false" aria-controls="ses">Ses</button><button data-act="kurallar">Kurallar</button><button data-act="menu">Menü</button></div>
+    <div id="ses" hidden><label>Müzik <input type="range" id="v-muzik" min="0" max="100"></label><label>Efektler <input type="range" id="v-efekt" min="0" max="100"></label><button class="btn ikinci" data-act="sustur" id="b-sustur">Tümünü sustur</button></div></header>
+  <main class="tahta" id="tahta"><div class="katman" id="katman"><svg id="sahne" viewBox="0 32 1890 800" aria-hidden="true"></svg><svg id="canli" viewBox="0 32 1890 800" aria-hidden="true"></svg><svg id="harita" viewBox="0 32 1890 800" aria-label="Türkiye demiryolu haritası"></svg></div><div id="efekt" aria-hidden="true"></div><div id="yakin" role="group" aria-label="Harita boyutu"><button data-act="yakin" data-y="1" aria-label="Haritayı yakınlaştır">+</button><button data-act="yakin" data-y="-1" aria-label="Haritayı uzaklaştır">−</button><button data-act="yakin" data-y="0" id="b-tum" hidden>Tüm harita</button></div><div id="bildirim" role="status" hidden></div><div id="hat" role="dialog" aria-label="Hat bilgisi" hidden></div></main>
+  <section class="masa" id="masa" aria-label="Kartların ve biletlerin"></section>
+  <aside class="yan"><div id="oyuncular"></div><h2 class="bolum">Ekspres bonusları</h2><div class="ekspres" id="ekspresler"></div><h2 class="bolum">Olanlar</h2><ol id="gunluk"></ol></aside>
+</div>
+<div id="baglanti" role="status" hidden>Bağlantı koptu, yeniden bağlanılıyor</div>
+<div id="ortu" class="ortu" role="dialog" aria-modal="true" hidden></div>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+# build.js'in ürettikleri
+/anaray.html
+/public/index.html
+/public/lisanslar.txt
+
+# taslaklar
+/harita-taslagi.html
+/menu-secenekleri.html
+/secenek-*.png

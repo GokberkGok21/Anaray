@@ -1,0 +1,15 @@
+{
+  "name": "anaray",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test.js 60",
+    "dev": "node build.js && wrangler dev --port 8787",
+    "deploy": "node build.js && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
