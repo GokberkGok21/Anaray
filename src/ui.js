@@ -33,14 +33,16 @@
   const mine = () => s && s.phase !== 'over' && !ui.hold && cur().type === 'human' && viewer() === s.turn;
 
   // --- tahta
+  // Boş raylar kâğıda basılmış gibi soluk ve düz durur ki üstüne konan trenler öne çıksın; siyah ve gri birbirine karışmasın diye daha az solar
+  const SOLUK = .38, SOLUK_AZ = { siyah: .24, gri: .08 }, kagit = (h, q, t = '#efe3c8') => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - q) + parseInt(t.slice(i, i + 2), 16) * q).toString(16).padStart(2, '0')).join('');
   function buildBoard() {
     const slots = G.SLOTS.map(({ rid, k, color, r, w, cars }) => {
       const e = (c, z) => [c.x + Math.cos(c.a * Math.PI / 180) * w / 2 * z, c.y + Math.sin(c.a * Math.PI / 180) * w / 2 * z].map(v => v.toFixed(1)).join(' ');
       const line = 'M' + [e(cars[0], -1), ...cars.map(c => `${c.x.toFixed(1)} ${c.y.toFixed(1)}`), e(cars.at(-1), 1)].join('L');
-      const [bg, fg, g] = RENK[color], tun = r.type === 'tunel';
+      const [renk, fg, g] = RENK[color], tun = r.type === 'tunel', q = SOLUK_AZ[color] ?? SOLUK, bg = kagit(renk, q), kenar = kagit(kagit(renk, .5, '#4a3b2a'), q * .3);
       const boxes = cars.map((c, i) => `<g transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.a.toFixed(1)})">` +
-        (tun ? `<rect class="kare" x="${-w / 2 - 2.5}" y="-9" width="${w + 5}" height="18" rx="3" fill="#4b3a2c"/>` : '') +
-        `<rect class="kare" x="${-w / 2}" y="-6.5" width="${w}" height="13" rx="2.5" fill="${bg}" stroke="${tun ? '#fff3d8' : '#22304a'}" stroke-width="1.4"${tun ? ' stroke-dasharray="4 3"' : ''}/><path class="kare" d="M${-w / 2 + 3} 4.300h${w - 6}" stroke="#0a1236" stroke-opacity=".22" stroke-width="2.600" stroke-linecap="round"/><path class="kare" d="M${-w / 2 + 4} -3.600h${w - 8}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>` +
+        (tun ? `<rect class="kare" x="${-w / 2 - 2.5}" y="-9" width="${w + 5}" height="18" rx="3" fill="#8b7760"/>` : '') +
+        `<rect class="kare" x="${-w / 2}" y="-6.5" width="${w}" height="13" rx="2.5" fill="${bg}" stroke="${tun ? '#fff3d8' : kenar}" stroke-width="1.2"${tun ? ' stroke-dasharray="4 3"' : ''}/><rect class="kare ince" x="${-w / 2 + 2.4}" y="-4.1" width="${w - 4.8}" height="8.2" rx="1.4" fill="none" stroke="${kenar}" stroke-opacity=".28" stroke-width=".9"/>` +
         (g ? `<text class="isaret" y="4.3" style="fill:${fg};stroke:none">${g}</text>` : '') +
         (i < r.loco ? `<circle class="kare" r="5" fill="#fff" stroke="#33413f" stroke-width="1.3"/><circle class="kare" r="1.9" fill="#33413f"/>` : '') + '</g>').join('');
       return `<g class="yuva" data-act="hat" data-rid="${rid}" data-k="${k}" id="y${rid}-${k}"><path class="hale" d="${line}"/><path class="hedef" d="${line}"/><g class="ic">${boxes}</g></g>`;
